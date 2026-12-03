@@ -411,7 +411,7 @@ public class Daemon {
         } while (outPipe.exists());
         
         try {
-            Runtime.getRuntime().exec("mkfifo " + inPipe.getAbsolutePath() + " " + outPipe.getAbsolutePath());
+            Runtime.getRuntime().exec("mkfifo -m 600 " + inPipe.getAbsolutePath() + " " + outPipe.getAbsolutePath());
         } catch (Exception e) {
             fatalError("Error creating pipes", e, false);
         }
