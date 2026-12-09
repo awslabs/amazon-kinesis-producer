@@ -1,4 +1,7 @@
 ## Changelog
+## 1.1.2
+* [#724](https://github.com/awslabs/amazon-kinesis-producer/pull/724) Fix requests being signed with the wrong credentials when using ThreadingModel.POOLED with a separate metrics credentials provider.
+* [#726](https://github.com/awslabs/amazon-kinesis-producer/pull/726) Restrict the native binaries directory to the user running the KPL. The KPL now fails to start if that directory is owned by another user or is a symlink.
 ## 1.1.1
 * [#712](https://github.com/awslabs/amazon-kinesis-producer/pull/712) Bump com.fasterxml.jackson.core:jackson-databind
 * [#713](https://github.com/awslabs/amazon-kinesis-producer/pull/713) Bump com.fasterxml.jackson.core:jackson-core
