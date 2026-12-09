@@ -99,6 +99,10 @@ If you have further questions [please open a GitHub Issue](https://github.com/aw
 This is a restatement of the [notice published](https://docs.aws.amazon.com/streams/latest/dev/kinesis-kpl-upgrades.html) in the [Amazon Kinesis Data Streams Developer Guide][kinesis-developer-guide]
 
 ## Release Notes
+## 1.1.2
+* [#724](https://github.com/awslabs/amazon-kinesis-producer/pull/724) Keep each credentials provider's cached credentials separate, so with ThreadingModel.POOLED and a separate metrics credentials provider, Kinesis and CloudWatch requests are always signed with their own credentials.
+* [#726](https://github.com/awslabs/amazon-kinesis-producer/pull/726) Create the native binaries directory with owner-only permissions (0700) and the IPC pipes with mode 0600. The KPL now fails at startup if that directory is a symlink, is not a directory, or is owned by another user; set TempDirectory to a private directory in that case.
+
 ## 1.1.1
 * [#712](https://github.com/awslabs/amazon-kinesis-producer/pull/712) Bump com.fasterxml.jackson.core:jackson-databind
 * [#713](https://github.com/awslabs/amazon-kinesis-producer/pull/713) Bump com.fasterxml.jackson.core:jackson-core
