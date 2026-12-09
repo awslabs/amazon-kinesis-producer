@@ -1,7 +1,7 @@
 ## Changelog
 ## 1.1.2
-* [#724](https://github.com/awslabs/amazon-kinesis-producer/pull/724) Keep each credentials provider's cached credentials separate, so with ThreadingModel.POOLED and a separate metrics credentials provider, Kinesis and CloudWatch requests are always signed with their own credentials.
-* [#726](https://github.com/awslabs/amazon-kinesis-producer/pull/726) Create the native binaries directory with owner-only permissions (0700) and the IPC pipes with mode 0600. The KPL now fails at startup if that directory is a symlink, is not a directory, or is owned by another user; set TempDirectory to a private directory in that case.
+* [#724](https://github.com/awslabs/amazon-kinesis-producer/pull/724) Fix requests being signed with the wrong credentials when using ThreadingModel.POOLED with a separate metrics credentials provider.
+* [#726](https://github.com/awslabs/amazon-kinesis-producer/pull/726) Restrict the native binaries directory to the user running the KPL. The KPL now fails to start if that directory is owned by another user or is a symlink. Set TempDirectory to a private directory to fix it.
 ## 1.1.1
 * [#712](https://github.com/awslabs/amazon-kinesis-producer/pull/712) Bump com.fasterxml.jackson.core:jackson-databind
 * [#713](https://github.com/awslabs/amazon-kinesis-producer/pull/713) Bump com.fasterxml.jackson.core:jackson-core
